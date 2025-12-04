@@ -1,37 +1,40 @@
-import './todo-item.style.css'
-import { IconPencil, IconTrash } from "../icons";
+import "./todo-item.style.css"
+import { IconPencil, IconTrash } from "../icons"
+import { use } from "react"
+import TodoContext from "../TodoProvider/TodoContext"
 
-export function ToDoItem ({ item, onToggleCompleted }) {
-    const styles = ['todo-item']
+export function ToDoItem({ item }) {
 
-    if (item.completed) {
-        styles.push('completed')
-    }
+	const {toggleTodoCompleted, removeTodo} = use(TodoContext)
 
-    return (
-        <li className={styles.join(' ')}>
-            <p className="date">
-                {new Date(item.createdAt).toLocaleDateString('pt-BR')}
-            </p>
-            <div className="details">
-                <input 
-                type="checkbox" 
-                className="checkbox" 
-                defaultChecked={item.completed} 
-                onClick={() => onToggleCompleted(item)}
-                />
-                <p className="description">
-                    {item.description}
-                </p>
-                <div className="actions">
-                    <button className="btn">
-                        <IconTrash />
-                    </button>
-                    <button className="btn">
-                        <IconPencil />
-                    </button>
-                </div>
-            </div>
-        </li>
-    )
+	const styles = ["todo-item"]
+
+	if (item.completed) {
+		styles.push("completed")
+	}
+
+	return (
+		<li className={styles.join(" ")}>
+			<p className="date">
+				{new Date(item.createdAt).toLocaleDateString("pt-BR")} 
+			</p>
+			<div className="details">
+				<input
+					type="checkbox"
+					className="checkbox"
+					defaultChecked={item.completed}
+					onClick={() => toggleTodoCompleted(item)}
+				/>
+				<p className="description">{item.description}</p>
+				<div className="actions">
+					<button onClick={() => removeTodo(item)} className="btn">
+						<IconTrash />
+					</button>
+					<button className="btn">
+						<IconPencil />
+					</button>
+				</div>
+			</div>
+		</li>
+	)
 }
